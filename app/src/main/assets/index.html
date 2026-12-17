@@ -2,191 +2,169 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Трактор гаражда</title>
-<meta name="claude:search" content="A Kazakh speaking game for small children with ten levels: a tractor, car, plane, apple, cat, rabbit, fish, ball, bear and cow each hide with only a part showing. The child taps the microphone icon and says the word, and the hidden thing comes out with stars and praise. Bright cartoon picture-book scenes, like a voice-controlled peekaboo game.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Жасырынбақ</title>
 <style>
-:root{color-scheme:light;--sky:#7fd0ff;--ink:#1d2b3a;--red:#e04a3a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--ink:#1d2b3a;--red:#e04a3a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#7fc8f8;overflow:hidden;font-family:"Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+main{height:100%;display:grid;place-items:center;background:linear-gradient(#8fcff5 58%,#5fb53c 58%)}
+.stage{position:relative;width:min(100vw,calc(100vh*1280/736));aspect-ratio:1280/736;overflow:hidden;background:#9fd3f5}
+.stage img,.stage .lay{position:absolute;display:block;pointer-events:none}
+#back{inset:0;width:100%;height:100%}
+.dots{position:absolute;top:2.2%;left:0;right:0;display:flex;gap:1%;justify-content:center;z-index:5}
+.dots b{width:3.2vmin;height:3.2vmin;max-width:28px;max-height:28px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.3);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.dots b.ok{background:#ffcc00}.dots b.cur{border-color:var(--red);transform:scale(1.2)}
+.sprite{transform-origin:50% 100%;will-change:transform,opacity}
+#hid{animation:peek 2.6s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-5%) rotate(-1.5deg)}40%{transform:translateY(0) rotate(0)}58%{transform:translateY(-7%) rotate(1.5deg)}72%{transform:translateY(0)}84%{transform:translateY(-2.5%)}}
+.urge #hid{animation:urge .5s ease-in-out 3}
+@keyframes urge{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10%) rotate(-2.5deg)}75%{transform:translateY(-10%) rotate(2.5deg)}}
+#hid.gone{animation:none;transition:transform .35s ease-in,opacity .35s ease-in;transform:scale(1.15) translateY(-6%);opacity:0}
+#out{opacity:0;transform:translateY(25%) scale(.3)}
+#out.show{opacity:1;transform:none;transition:transform .8s cubic-bezier(.3,1.7,.5,1),opacity .2s}
+#out.happy{opacity:1;animation:happy 1.3s ease-in-out infinite}
+@keyframes happy{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(0) scale(1.06,.92)}40%{transform:translateY(-7%) scale(.97,1.04)}65%{transform:translateY(0) scale(1.04,.95)}80%{transform:translateY(0) scale(1)}}
+.cloud{top:var(--y);left:-30%;width:var(--w);opacity:.92;animation:drift var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes drift{to{transform:translateX(560%)}}
+.bird{top:var(--y);left:-8%;width:5%;animation:fly var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(55vw,-12px)}50%{transform:translate(110vw,6px)}100%{transform:translate(220vw,-8px)}}
+.bird .w{transform-box:fill-box;transform-origin:50% 60%;animation:flap .32s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(-.6)}}
+.star{position:absolute;width:9%;pointer-events:none;opacity:0}
+.win .star{animation:burst 1.1s ease-out forwards}
+@keyframes burst{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(200deg)}}
+#word{position:absolute;left:0;right:0;top:4%;text-align:center;font-weight:800;font-size:clamp(34px,9vmin,90px);color:#fff;
+  text-shadow:0 5px 0 #e67700,0 0 14px rgba(0,0,0,.25);letter-spacing:2px;opacity:0;transform:scale(.3);transition:.5s cubic-bezier(.3,1.7,.5,1) .5s}
+.win #word{opacity:1;transform:none}
+.nav{position:absolute;top:50%;margin-top:-5.5vmin;width:11vmin;height:11vmin;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 4px 0 rgba(0,0,0,.15);display:grid;place-items:center;z-index:5}
+#prev{left:1.5%}#next{right:1.5%}
+.nav svg{width:45%}.nav:disabled{opacity:0}
+#mic{position:absolute;right:3%;bottom:5%;z-index:6;width:min(22vmin,130px);height:min(22vmin,130px);border-radius:50%;border:0;background:var(--red);box-shadow:0 8px 0 #9e2a1e;display:grid;place-items:center}
+#mic svg{width:48%;position:relative;z-index:1}
+#mic::before,#mic::after{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid #fff;opacity:0}
+#mic.on{background:#ff7a1a}#mic.on::before{animation:ring 1.2s infinite}#mic.on::after{animation:ring 1.2s .6s infinite}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+#mic.go{background:#2f9e44;box-shadow:0 8px 0 #1f6e30}
+#heard{position:absolute;left:0;right:0;bottom:2%;font-size:13px;color:#fff;text-shadow:0 1px 3px #000;text-align:center;z-index:5}
+#test{position:absolute;left:1.5%;bottom:2%;z-index:6;background:rgba(255,255,255,.55);border:0;border-radius:8px;color:#1d2b3a;font-size:11px;padding:4px 8px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800;background:#9fd3f5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-main{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:14px 12px 20px;gap:12px}
-.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
-.dots button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:transparent;padding:0;cursor:pointer}
-.dots button.ok{background:#ffcc00}.dots button.cur{border-color:var(--red);transform:scale(1.15)}
-.stage{position:relative;width:100%;max-width:760px;border-radius:24px;overflow:hidden;box-shadow:0 8px 0 #2a7fb8;background:#7fd0ff}
-svg{display:block;width:100%;height:auto}
-#word{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:clamp(34px,9vw,64px);font-weight:800;color:#fff;text-shadow:0 4px 0 #e67700,0 0 12px rgba(0,0,0,.25);opacity:0;transform:scale(.4);transition:.5s cubic-bezier(.3,1.6,.5,1) 1.6s;pointer-events:none}
-.win #word{opacity:1;transform:none}
-.row{display:flex;align-items:center;justify-content:center;gap:22px}
-.nav{width:58px;height:58px;border-radius:50%;border:0;background:#fff;box-shadow:0 5px 0 #b9d7ea;cursor:pointer;display:grid;place-items:center}
-.nav svg{width:28px}
-.nav:disabled{opacity:.35}
-#mic{position:relative;width:110px;height:110px;border-radius:50%;border:0;background:var(--red);box-shadow:0 7px 0 #9e2a1e;cursor:pointer;display:grid;place-items:center}
-#mic svg{width:52px;position:relative;z-index:1}
-#mic::before,#mic::after{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid #fff;opacity:0}
-#mic.on{background:#ff7a1a}
-#mic.on::before{animation:ring 1.2s infinite}#mic.on::after{animation:ring 1.2s .6s infinite}
-@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
-#mic.go{background:#2f9e44;box-shadow:0 7px 0 #1f6e30}
-button:focus-visible{outline:4px solid #fff;outline-offset:3px}
-#heard{font-size:14px;color:#1e4b6e;min-height:20px;text-align:center}
-#test{background:none;border:0;color:#3c7aa6;font:13px "Baloo 2",sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
-#obj{transform-box:view-box;transition:transform 2.2s cubic-bezier(.4,0,.3,1)}
-.go #obj{transform:var(--out)}
-#cov{transition:transform 1.3s cubic-bezier(.5,0,.3,1)}
-.open #cov{transform:var(--cov)}
-.go .spin{transform-box:fill-box;transform-origin:center;animation:spin .5s linear 4}
-@keyframes spin{to{transform:rotate(360deg)}}
-.wiggle #obj{animation:wig .45s 2}
-@keyframes wig{25%{translate:-7px 0}75%{translate:7px 0}}
-.star{opacity:0;transform-box:fill-box;transform-origin:center}
-.win .star{animation:pop 1s ease-out 2s forwards}
-.win .star:nth-child(2){animation-delay:2.2s}.win .star:nth-child(3){animation-delay:2.4s}
-@keyframes pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
-</style>
 <main>
-  <div class="dots" id="dots"></div>
   <div class="stage" id="stage">
-    <svg id="svg" viewBox="0 0 800 460" role="img" aria-label="Жасырынған зат"></svg>
+    <img id="back" alt="">
+    <div id="sky"></div>
+    <img id="hid" class="lay sprite" alt="">
+    <img id="out" class="lay sprite" alt="">
+    <div id="stars"></div>
     <div id="word"></div>
-  </div>
-  <div class="row">
+    <div class="dots" id="dots"></div>
     <button class="nav" id="prev" aria-label="Артқа"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button id="mic" aria-label="Микрофон"><svg viewBox="0 0 24 24" fill="#fff"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M12 18v4M8.5 22h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <button class="nav" id="next" aria-label="Келесі"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" fill="none" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="mic" aria-label="Микрофон"></button>
+    <div id="heard"></div>
+    <button id="test">тест: дұрыс</button>
   </div>
-  <div id="heard"></div>
-  <button id="test">тест (ата-анаға): дұрыс айтылды</button>
 </main>
+<script src="meta.js"></script>
 <script>
 {
-const SKY=(c='#7fd0ff',g='#5cc341')=>`<rect width="800" height="460" fill="${c}"/><circle cx="700" cy="78" r="44" fill="#ffd93b"/><g fill="#fff" opacity=".9"><ellipse cx="140" cy="66" rx="58" ry="21"/><ellipse cx="180" cy="52" rx="38" ry="20"/></g><rect y="335" width="800" height="125" fill="${g}"/>`;
-const WHEEL=(x,y,r)=>`<g class="spin"><circle cx="${x}" cy="${y}" r="${r}" fill="#222"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="#ffcc00"/><rect x="${x-r*.1}" y="${y-r*.9}" width="${r*.2}" height="${r*1.8}" fill="#333"/><rect x="${x-r*.9}" y="${y-r*.1}" width="${r*1.8}" height="${r*.2}" fill="#333"/></g>`;
-const L=[
-{w:'ТРАКТОР',re:/тракт|трахт|трактр|тырак|тирак|tract|trakt/,
- back:SKY()+`<rect x="60" y="150" width="340" height="190" fill="#b8b2a8"/><rect x="90" y="190" width="280" height="150" fill="#3b3a40"/>`,
- obj:`<rect x="294" y="220" width="10" height="42" rx="3" fill="#333"/><rect x="140" y="215" width="90" height="85" rx="8" fill="#2f9e44"/><rect x="152" y="228" width="66" height="44" rx="5" fill="#bfe8ff"/><rect x="200" y="258" width="160" height="58" rx="12" fill="#37b24d"/><rect x="340" y="268" width="26" height="40" rx="6" fill="#2b8a3e"/><circle cx="356" cy="282" r="7" fill="#ffe066"/>${WHEEL(185,315,46)}${WHEEL(330,330,28)}`,
- front:`<path d="M40 160 230 70 420 160Z" fill="#c0392b"/><rect x="60" y="150" width="30" height="190" fill="#e04a3a"/><rect x="370" y="150" width="30" height="190" fill="#e04a3a"/><rect x="60" y="150" width="340" height="40" fill="#e04a3a"/>`,
- cov:`<clipPath id="c1"><rect x="90" y="190" width="280" height="150"/></clipPath><g clip-path="url(#c1)"><g class="mv"><rect x="90" y="190" width="280" height="95" fill="#f4a72c"/><path d="M90 214H370M90 238H370M90 262H370" stroke="#d68910" stroke-width="4"/></g></g>`,
- out:'translate(330px,70px) scale(1.1)',cv:'translateY(-200px)'},
-{w:'КӨЛІК',re:/колик|келик|колек|кулик|колык|kolik|kolek|машин|mashin/,
- back:SKY(),
- obj:`<rect x="160" y="268" width="232" height="52" rx="16" fill="#1c7ed6"/><path d="M200 270 225 226H320L352 270Z" fill="#1971c2"/><path d="M232 234H275V266H214ZM283 234H316L340 266H283Z" fill="#d0ebff"/><circle cx="384" cy="286" r="8" fill="#ffe066"/>${WHEEL(212,322,24)}${WHEEL(344,322,24)}`,
- front:`<rect x="50" y="170" width="290" height="170" fill="#ffd8a8"/><path d="M30 178 195 80 360 178Z" fill="#e8590c"/><rect x="90" y="210" width="70" height="60" fill="#a5d8ff" stroke="#fff" stroke-width="6"/><rect x="220" y="240" width="60" height="100" rx="6" fill="#a0522d"/>`,
- cov:'',out:'translate(300px,40px) scale(1.1)',cv:'none'},
-{w:'ҰШАҚ',re:/ушак|ушах|ушок|ушук|ушаг|ushak|ushaq|uchak|самол/,
- back:SKY('#74c0fc','#69db7c'),
- obj:`<ellipse cx="460" cy="200" rx="185" ry="34" fill="#f8f9fa"/><path d="M640 200q-20-30-60-34v68q40-4 60-34Z" fill="#e9ecef"/><rect x="300" y="196" width="320" height="10" fill="#e03131"/><path d="M420 205 360 300h40l80-95Z" fill="#adb5bd"/><path d="M300 190 270 120h34l50 72Z" fill="#e03131"/><g fill="#4dabf7"><circle cx="560" cy="190" r="8"/><circle cx="530" cy="190" r="8"/><circle cx="500" cy="190" r="8"/></g>`,
- front:'',
- cov:`<g class="mv" fill="#fff"><circle cx="330" cy="200" r="80"/><circle cx="430" cy="160" r="95"/><circle cx="520" cy="210" r="78"/><circle cx="410" cy="250" r="70"/><rect x="250" y="200" width="330" height="90" rx="45"/></g>`,
- out:'translate(-60px,-20px) scale(1.05)',cv:'translateX(-760px)'},
-{w:'АЛМА',re:/алма|альма|алмо|олма|alma|apple/,
- back:SKY()+`<rect x="380" y="200" width="44" height="140" fill="#8d5524"/>`,
- obj:`<circle cx="470" cy="250" r="36" fill="#e03131"/><circle cx="458" cy="238" r="9" fill="#ff8787"/><path d="M470 216q2-16 10-22" stroke="#5c3a1a" stroke-width="5" fill="none"/><path d="M476 206q18-14 30-2-16 12-30 2Z" fill="#2f9e44"/>`,
- front:`<g fill="#2f9e44"><circle cx="400" cy="150" r="95"/><circle cx="320" cy="190" r="70"/><circle cx="480" cy="190" r="66"/><circle cx="400" cy="220" r="60"/></g><g fill="#e03131"><circle cx="350" cy="130" r="14"/><circle cx="440" cy="110" r="12"/><circle cx="330" cy="215" r="12"/></g>`,
- cov:'',out:'translate(-20px,120px) scale(1.5)',cv:'none'},
-{w:'МЫСЫҚ',re:/мысык|мисык|мысик|мышык|мусык|мыщык|mysyk|mysyq|misik|mysik/,
- back:SKY('#ffe8cc','#d9a066'),
- obj:`<path d="M348 220 352 160 395 200ZM452 220 448 160 405 200Z" fill="#f08c00"/><path d="M358 205 360 175 382 197ZM442 205 440 175 418 197Z" fill="#ffc9c9"/><circle cx="400" cy="250" r="58" fill="#fd7e14"/><g fill="#1d2b3a"><ellipse cx="378" cy="240" rx="7" ry="11"/><ellipse cx="422" cy="240" rx="7" ry="11"/></g><path d="M394 260h12l-6 8Z" fill="#e64980"/><path d="M400 268q-8 10-16 4M400 268q8 10 16 4" stroke="#1d2b3a" stroke-width="3" fill="none"/><path d="M330 258h40M330 270h40M430 258h40M430 270h40" stroke="#fff" stroke-width="2"/>`,
- front:`<path d="M290 225 250 195 310 205ZM510 225 550 195 490 205Z" fill="#a9743f"/><rect x="290" y="222" width="220" height="125" fill="#c08a4a"/><rect x="290" y="222" width="220" height="14" fill="#a9743f"/><path d="M340 270h120" stroke="#a9743f" stroke-width="10" stroke-linecap="round"/>`,
- cov:'',out:'translate(0,-105px) scale(1.15)',cv:'none'},
-{w:'ҚОЯН',re:/коян|каян|кояп|куян|коен|qoyan|koyan|kojan|qoian|заяц|зайч/,
- back:SKY(),
- obj:`<ellipse cx="400" cy="185" rx="16" ry="58" fill="#f1f3f5"/><ellipse cx="448" cy="185" rx="16" ry="58" fill="#f1f3f5"/><ellipse cx="400" cy="190" rx="7" ry="42" fill="#ffc9c9"/><ellipse cx="448" cy="190" rx="7" ry="42" fill="#ffc9c9"/><circle cx="424" cy="285" r="50" fill="#f8f9fa"/><circle cx="406" cy="276" r="7" fill="#1d2b3a"/><circle cx="442" cy="276" r="7" fill="#1d2b3a"/><circle cx="424" cy="294" r="7" fill="#f783ac"/><rect x="416" y="305" width="8" height="12" fill="#fff" stroke="#ced4da"/><rect x="424" y="305" width="8" height="12" fill="#fff" stroke="#ced4da"/>`,
- front:`<g fill="#2b8a3e"><circle cx="330" cy="300" r="70"/><circle cx="420" cy="270" r="80"/><circle cx="510" cy="300" r="66"/><rect x="270" y="300" width="300" height="45" rx="20"/></g><g fill="#40c057"><circle cx="380" cy="250" r="24"/><circle cx="470" cy="260" r="20"/></g>`,
- cov:'',out:'translate(190px,25px) scale(1.1)',cv:'none'},
-{w:'БАЛЫҚ',re:/балык|балик|балак|балух|балыг|baliq|balyk|balik|balyq|рыб/,
- back:SKY('#99e9f2','#99e9f2')+`<rect y="300" width="800" height="160" fill="#1c7ed6"/>`,
- obj:`<g transform="translate(0 -15) rotate(35 400 360)"><ellipse cx="400" cy="360" rx="70" ry="36" fill="#ff922b"/><path d="M330 360 280 325v70Z" fill="#f76707"/><circle cx="440" cy="352" r="9" fill="#fff"/><circle cx="442" cy="352" r="5" fill="#1d2b3a"/><path d="M380 330q20 30 0 60" stroke="#f76707" stroke-width="5" fill="none"/></g>`,
- front:`<path d="M0 318q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V460H0Z" fill="#1971c2" opacity=".93"/><path d="M60 380q30-12 60 0M480 410q30-12 60 0M640 360q30-12 60 0" stroke="#a5d8ff" stroke-width="5" fill="none" stroke-linecap="round"/>`,
- cov:'',out:'translate(40px,-170px) rotate(-30deg) scale(1.15)',cv:'none'},
-{w:'ДОП',re:/(^|[^а-яa-z])(доп|доб|дып|дуп|dop|dob)([^а-яa-z]|$)|мяч/,
- back:SKY(),
- obj:`<circle cx="420" cy="300" r="50" fill="#fff"/><path d="M370 300a50 50 0 0 1 100 0Z" fill="#e03131"/><path d="M420 250a50 50 0 0 1 0 100" fill="none"/><rect x="370" y="296" width="100" height="8" fill="#1c7ed6"/>`,
- front:`<g fill="#e8b07a" stroke="#b5793f" stroke-width="3">${[120,190,260,330,400,470,540,610].map(x=>`<path d="M${x} 340V285l25-22 25 22V340Z"/>`).join('')}</g><rect x="100" y="296" width="580" height="12" fill="#b5793f"/>`,
- cov:'',out:'translate(-10px,-130px) scale(1.3)',cv:'none'},
-{w:'АЮ',re:/(^|[^а-яa-z])(аю|аюу|ая|аи|ayu|aju|aiu|ayy)([^а-яa-z]|$)|медвед/,
- back:SKY('#a5d8ff','#82c91e')+`<path d="M180 340q0-230 220-230t220 230Z" fill="#868e96"/><path d="M290 340q0-130 110-130t110 130Z" fill="#343a40"/>`,
- obj:`<circle cx="355" cy="205" r="24" fill="#8b5a2b"/><circle cx="445" cy="205" r="24" fill="#8b5a2b"/><circle cx="355" cy="205" r="11" fill="#d2a679"/><circle cx="445" cy="205" r="11" fill="#d2a679"/><circle cx="400" cy="260" r="62" fill="#9c6633"/><ellipse cx="400" cy="285" rx="28" ry="22" fill="#d2a679"/><circle cx="400" cy="276" r="9" fill="#1d2b3a"/><circle cx="376" cy="245" r="7" fill="#1d2b3a"/><circle cx="424" cy="245" r="7" fill="#1d2b3a"/>`,
- front:`<ellipse cx="400" cy="320" rx="170" ry="75" fill="#adb5bd"/><ellipse cx="350" cy="300" rx="60" ry="22" fill="#ced4da"/>`,
- cov:'',out:'translate(210px,55px) scale(1.1)',cv:'none'},
-{w:'СИЫР',re:/сиыр|сыйыр|сийыр|сийр|сиир|сыир|сиер|siyr|siyir|sijyr|сыр|корова/,
- back:SKY()+`<rect x="280" y="190" width="240" height="150" fill="#5c2b20"/>`,
- obj:`<path d="M340 215q-30-20-30-45 20 15 45 25ZM460 215q30-20 30-45-20 15-45 25Z" fill="#e9ecef"/><ellipse cx="400" cy="265" rx="62" ry="70" fill="#fff"/><path d="M360 220q20 5 25 30-25 5-30-15Z" fill="#212529"/><ellipse cx="400" cy="310" rx="48" ry="30" fill="#ffa8a8"/><circle cx="385" cy="310" r="7" fill="#c92a2a"/><circle cx="415" cy="310" r="7" fill="#c92a2a"/><circle cx="378" cy="258" r="7" fill="#1d2b3a"/><circle cx="422" cy="258" r="7" fill="#1d2b3a"/>`,
- front:`<path d="M220 170 400 80 580 170Z" fill="#a61e1e"/><rect x="240" y="160" width="40" height="180" fill="#c92a2a"/><rect x="520" y="160" width="40" height="180" fill="#c92a2a"/><rect x="240" y="160" width="320" height="30" fill="#c92a2a"/><path d="M280 190H520" stroke="#fff" stroke-width="6"/>`,
- cov:`<clipPath id="c10"><rect x="280" y="190" width="240" height="150"/></clipPath><g clip-path="url(#c10)"><g class="mv"><rect x="280" y="190" width="240" height="98" fill="#e03131"/><path d="M280 190 520 288M520 190 280 288" stroke="#fff" stroke-width="8"/><rect x="280" y="190" width="240" height="98" fill="none" stroke="#fff" stroke-width="8"/></g></g>`,
- out:'translate(0,55px) scale(1.25)',cv:'translateY(-200px)'}
-];
-const STARS=`<g fill="#ffcc00" stroke="#e67700" stroke-width="3"><path class="star" d="M640 160l9 20 22 2-17 14 5 22-19-11-19 11 5-22-17-14 22-2z"/><path class="star" d="M130 210l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z"/><path class="star" d="M700 280l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z"/></g>`;
-const $=id=>document.getElementById(id),st=$('stage'),svg=$('svg'),word=$('word'),mic=$('mic'),heard=$('heard'),dots=$('dots');
-const ICON_MIC=mic.innerHTML,ICON_NEXT='<svg viewBox="0 0 24 24"><path d="m8 4 9 8-9 8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MIC='<svg viewBox="0 0 24 24" fill="#fff"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M12 18v4M8.5 22h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const NEXT='<svg viewBox="0 0 24 24"><path d="m8 4 9 8-9 8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const B='(^|[^а-яa-z])', E='([^а-яa-z]|$)';
+const RE={
+ 'АТ':new RegExp(B+'(ат|аат|ад|әт|at|ad|aat)'+E+'|лошад|жылкы'),
+ 'ИТ':new RegExp(B+'(ит|итт|ыт|it|eat|et)'+E+'|собак|кушик|щенок'),
+ 'ҚОЙ':new RegExp(B+'(кой|кои|хой|гой|кой-кой|koy|koi|qoy|qoi)'+E+'|овц|баран|козы'),
+ 'АЛМА':/алма|альма|алмо|олма|alma|apple|яблок/,
+ 'МЫСЫҚ':/мысык|мисык|мысик|мышык|мусык|mysyk|mysyq|misik|mysik|кошк|котик/,
+ 'ҚОЯН':/коян|каян|куян|коен|qoyan|koyan|kojan|заяц|зайч/,
+ 'БАЛЫҚ':/балык|балик|балак|балух|baliq|balyk|balik|balyq|рыб/,
+ 'ДОП':new RegExp(B+'(доп|доб|дып|дуп|dop|dob)'+E+'|мяч'),
+ 'АЮ':new RegExp(B+'(аю|аюу|ая|аи|ayu|aju|aiu)'+E+'|медвед'),
+ 'СИЫР':/сиыр|сыйыр|сийыр|сийр|сиир|сыир|сиер|siyr|siyir|сыр|корова/
+};
+const OUTDOOR={'05':false};
+const M=window.ZH_META||[];
+const $=i=>document.getElementById(i);
+const st=$('stage'),back=$('back'),hid=$('hid'),out=$('out'),word=$('word'),mic=$('mic'),heard=$('heard'),dots=$('dots'),sky=$('sky'),stars=$('stars');
 const LIMIT=7000;
-let cur=0,done=false,listening=false,timer=0,tm=0,dict=null,tts=null,rec=null,solved=new Set();
-try{(JSON.parse(localStorage.getItem('peek-ok')||'[]')).forEach(i=>solved.add(i))}catch(e){}
+let cur=0,done=false,listening=false,timer=0,urgeT=0,dict=null,tts=null,rec=null,solved=new Set();
+try{JSON.parse(localStorage.getItem('zh-ok')||'[]').forEach(i=>solved.add(i))}catch(e){}
 const norm=t=>t.toLowerCase().replace(/[әғқңөұүһіё]/g,c=>({'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у','һ':'х','і':'и','ё':'е'}[c]));
+const pct=(r)=>`left:${r[0]/12.8}%;top:${r[1]/7.36}%;width:${r[2]/12.8}%;height:${r[3]/7.36}%`;
+
+// ---- sounds (Web Audio)
+let ac=null;
+function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return ac}
+function tone(f,t0,d,type='sine',v=.25){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t0);
+  g.gain.setValueAtTime(0,a.currentTime+t0);g.gain.linearRampToValueAtTime(v,a.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
+function sndWin(){tone(523,0,.18,'triangle');tone(659,.12,.18,'triangle');tone(784,.24,.18,'triangle');tone(1047,.36,.45,'triangle',.3);
+  const a=audio();if(a){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(180,a.currentTime);o.frequency.exponentialRampToValueAtTime(900,a.currentTime+.18);g.gain.setValueAtTime(.3,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.25);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.3)}}
+function sndTry(){tone(392,0,.2,'sine',.2);tone(330,.18,.3,'sine',.2)}
+function sndUrge(){tone(660,0,.08,'square',.06);tone(660,.14,.08,'square',.06)}
 function speak(t){if(window.AndroidTTS){try{AndroidTTS.speak(t)}catch(e){}return}if(tts)tts.speak(t,{language:'kk'}).catch(()=>{})}
-function drawDots(){dots.innerHTML=L.map((l,i)=>`<button aria-label="${i+1}" class="${solved.has(i)?'ok':''} ${i===cur?'cur':''}" data-i="${i}"></button>`).join('')}
+
+// ---- ambient sky (clouds + birds)
+const CLOUD='<svg viewBox="0 0 200 90"><defs><radialGradient id="cg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3f1fb"/></radialGradient></defs><g fill="url(#cg)"><circle cx="60" cy="55" r="32"/><circle cx="100" cy="40" r="38"/><circle cx="140" cy="55" r="30"/><rect x="40" y="55" width="125" height="32" rx="16"/></g></svg>';
+const BIRD='<svg viewBox="0 0 40 24"><g fill="#263040"><ellipse cx="20" cy="14" rx="6" ry="4"/><path class="w" d="M20 13C14 4 8 4 2 8c6 0 10 2 18 6ZM20 13c6-9 12-9 18-5-6 0-10 2-18 6Z"/></g></svg>';
+function buildSky(outdoor){
+  sky.innerHTML='';if(!outdoor)return;
+  [[3,'16%','70s','-10s'],[9,'12%','95s','-50s']].forEach(([y,w,t,d])=>{const c=document.createElement('div');c.className='lay cloud';c.style.cssText=`--y:${y}%;--w:${w};--t:${t};--d:${d}`;c.innerHTML=CLOUD;sky.appendChild(c)});
+  [[8,'14s','0s'],[12,'14s','-1.2s'],[6,'19s','-9s']].forEach(([y,t,d])=>{const b=document.createElement('div');b.className='lay bird';b.style.cssText=`--y:${y}%;--t:${t};--d:${d}`;b.innerHTML=BIRD;sky.appendChild(b)});
+}
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 1l3.2 7 7.6.7-5.8 5 1.8 7.5L12 17.3 5.2 21.2 7 13.7 1.2 8.7l7.6-.7z" fill="#ffd43b" stroke="#e67700" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+function burst(r){
+  stars.innerHTML='';const cx=(r[0]+r[2]/2)/12.8,cy=(r[1]+r[3]/2)/7.36;
+  for(let k=0;k<10;k++){const a=k/10*Math.PI*2,s=document.createElement('div');s.className='star';s.innerHTML=STAR;
+    s.style.cssText=`left:${cx-4.5}%;top:${cy-8}%;--dx:${Math.cos(a)*160}px;--dy:${Math.sin(a)*120}px;animation-delay:${.15+k*.03}s`;stars.appendChild(s)}
+}
+
+function drawDots(){dots.innerHTML=M.map((l,i)=>`<b class="${solved.has(i)?'ok':''} ${i===cur?'cur':''}" data-i="${i}"></b>`).join('')}
 function show(i){
-  stop();clearTimeout(tm);cur=(i+L.length)%L.length;done=false;const l=L[cur];
-  st.className='stage';heard.textContent='';word.textContent=l.w;
-  svg.innerHTML=l.back+`<g id="obj" style="--out:${l.out};transform-origin:400px 280px">${l.obj}</g>`+l.front+`<g id="cov" style="--cov:${l.cv}">${l.cov}</g>`+STARS;
-  const mv=svg.querySelector('.mv');if(mv){mv.style.transition='transform 1.3s cubic-bezier(.5,0,.3,1)'}
-  mic.className='';mic.innerHTML=ICON_MIC;mic.setAttribute('aria-label','Микрофон');
-  $('prev').disabled=cur===0;drawDots();
+  stop();clearInterval(urgeT);cur=(i+M.length)%M.length;done=false;const l=M[cur];
+  st.className='stage';heard.textContent='';word.textContent=l.w;stars.innerHTML='';
+  back.src=`img/${l.id}_back.jpg`;
+  hid.className='lay sprite';hid.style.cssText=pct(l.hidden);hid.src=`img/${l.id}_hidden.webp`;
+  out.className='lay sprite';out.style.cssText=pct(l.out);out.src=`img/${l.id}_out.webp`;
+  buildSky(OUTDOOR[l.id]!==false);
+  mic.className='';mic.innerHTML=MIC;$('prev').disabled=cur===0;drawDots();
+  urgeT=setInterval(()=>{if(done||listening)return;st.classList.remove('urge');void st.offsetWidth;st.classList.add('urge');sndUrge()},6000);
 }
 function win(){
-  if(done)return;done=true;stop();
-  const l=L[cur],obj=$('obj'),mv=svg.querySelector('.mv');
-  st.classList.remove('wiggle');st.classList.add('open','win');
-  if(mv)mv.style.transform=l.cv;
-  tm=setTimeout(()=>{svg.insertBefore(obj,svg.lastElementChild);requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.add('go')))},l.cov?900:150);
-  solved.add(cur);try{localStorage.setItem('peek-ok',JSON.stringify([...solved]))}catch(e){}
-  drawDots();speak('Жарайсың! '+l.w.charAt(0)+l.w.slice(1).toLowerCase()+'!');
-  mic.className='go';mic.innerHTML=ICON_NEXT;mic.setAttribute('aria-label','Келесі');
+  if(done)return;done=true;stop();clearInterval(urgeT);const l=M[cur];
+  st.classList.remove('urge');st.classList.add('win');
+  hid.classList.add('gone');
+  setTimeout(()=>{out.classList.add('show');burst(l.out);sndWin()},250);
+  setTimeout(()=>{out.classList.remove('show');out.classList.add('happy')},1150);
+  solved.add(cur);try{localStorage.setItem('zh-ok',JSON.stringify([...solved]))}catch(e){}
+  drawDots();setTimeout(()=>speak('Жарайсың! '+l.w.charAt(0)+l.w.slice(1).toLowerCase()+'!'),900);
+  mic.className='go';mic.innerHTML=NEXT;
 }
-function retry(){
-  stop();st.classList.remove('wiggle');void st.offsetWidth;st.classList.add('wiggle');
-  speak('Тағы байқап көр!');
-}
-function check(t){if(!t||done)return;heard.textContent='«'+t+'»';if(L[cur].re.test(norm(t)))win()}
+function retry(){stop();st.classList.remove('urge');void st.offsetWidth;st.classList.add('urge');sndTry();speak('Тағы байқап көр!')}
+function check(t){if(!t||done)return;heard.textContent='«'+t+'»';const re=RE[M[cur].w];if(re&&re.test(norm(t)))win()}
 function setOn(on){listening=on;mic.classList.toggle('on',on)}
 function stop(){clearTimeout(timer);if(listening){try{window.AndroidSpeech&&AndroidSpeech.stop()}catch(e){}try{dict&&dict.stop()}catch(e){}try{rec&&rec.stop()}catch(e){}}setOn(false)}
-window.onSpeech=(text)=>check(text);
-window.onSpeechEnd=(r)=>{clearTimeout(timer);setOn(false);heard.textContent=r==='denied'?'Микрофонға рұқсат беріңіз':'Дауысты тану жоқ';};
-function webSR(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
-  const r=new SR();r.lang='kk-KZ';r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
-  r.onresult=e=>{for(const res of e.results)for(const a of res)check(a.transcript)};
-  r.onerror=()=>{};r.onend=()=>{if(listening&&!done){try{r.start()}catch(e){}}};
-  return r;
-}
+window.onSpeech=t=>check(t);
+window.onSpeechEnd=r=>{clearTimeout(timer);setOn(false);heard.textContent=r==='denied'?'Микрофонға рұқсат беріңіз':'Дауысты тану жоқ'};
+function webSR(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;const r=new SR();r.lang='kk-KZ';r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
+  r.onresult=e=>{for(const res of e.results)for(const a of res)check(a.transcript)};r.onerror=()=>{};r.onend=()=>{if(listening&&!done){try{r.start()}catch(e){}}};return r}
 function listen(){
-  setOn(true);heard.textContent='';
-  timer=setTimeout(()=>{if(!done)retry()},LIMIT);
+  audio();setOn(true);heard.textContent='';timer=setTimeout(()=>{if(!done)retry()},LIMIT);
   if(window.AndroidSpeech){AndroidSpeech.start('kk-KZ');return}
   if(dict){dict.start().catch(()=>{setOn(false);clearTimeout(timer);heard.textContent='Микрофон рұқсат етілмеді'});return}
-  rec=rec||webSR();
-  if(!rec){setOn(false);clearTimeout(timer);heard.textContent='Микрофон бұл жерде жоқ — Chrome-да ашыңыз';return}
-  try{rec.start()}catch(e){}
+  rec=rec||webSR();if(!rec){setOn(false);clearTimeout(timer);heard.textContent='Микрофон бұл жерде жоқ';return}try{rec.start()}catch(e){}
 }
-mic.addEventListener('click',()=>{if(done){show(cur+1);return}if(listening){stop();return}listen()});
+mic.addEventListener('click',()=>{audio();if(done){show(cur+1);return}if(listening){stop();return}listen()});
 $('prev').addEventListener('click',()=>show(cur-1));
 $('next').addEventListener('click',()=>show(cur+1));
-dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
-$('test').addEventListener('click',()=>check(L[cur].w));
-show(0);
-(async()=>{
-  if(!window.claude)return;
-  try{dict=await claude.use('dictation');if(dict){dict.onPartial(({text})=>check(text));dict.onFinal(({text})=>check(text));dict.onState(({state})=>{if(state!=='listening'&&listening&&!done){}})}}catch(e){}
-  try{tts=await claude.use('tts')}catch(e){}
-})();
+dots.addEventListener('click',e=>{const b=e.target.closest('b');if(b)show(+b.dataset.i)});
+$('test').addEventListener('click',()=>{audio();check(M[cur].w)});
+if(M.length)show(0);
+(async()=>{if(!window.claude)return;try{dict=await claude.use('dictation');if(dict){dict.onPartial(({text})=>check(text));dict.onFinal(({text})=>check(text))}}catch(e){}try{tts=await claude.use('tts')}catch(e){}})();
 }
 </script>
 </body>
