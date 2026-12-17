@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Жасырынбақ</title>
+<meta name="claude:search" content="A Kazakh speaking game for small children with ten 3D cartoon levels: a horse, dog, sheep, apple, cat, rabbit, fish, ball, bear and cow peek out from hiding. The child taps the microphone and says the word, and the hero jumps out with stars and a cheer. Landscape, full-screen, like a peekaboo voice game.">
 <style>
 :root{--ink:#1d2b3a;--red:#e04a3a}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -47,6 +48,7 @@ main{height:100%;display:grid;place-items:center;background:linear-gradient(#8fc
 @keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
 #mic.go{background:#2f9e44;box-shadow:0 8px 0 #1f6e30}
 #heard{position:absolute;left:0;right:0;bottom:2%;font-size:13px;color:#fff;text-shadow:0 1px 3px #000;text-align:center;z-index:5}
+#help{position:absolute;left:1.5%;bottom:9%;z-index:6;background:rgba(255,255,255,.55);border:0;border-radius:8px;color:#1d2b3a;font-size:11px;padding:4px 8px}
 #test{position:absolute;left:1.5%;bottom:2%;z-index:6;background:rgba(255,255,255,.55);border:0;border-radius:8px;color:#1d2b3a;font-size:11px;padding:4px 8px}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800;background:#9fd3f5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -67,6 +69,7 @@ main{height:100%;display:grid;place-items:center;background:linear-gradient(#8fc
     <button id="mic" aria-label="Микрофон"></button>
     <div id="heard"></div>
     <button id="test">тест: дұрыс</button>
+    <button id="help"></button>
   </div>
 </main>
 <script src="meta.js"></script>
@@ -74,19 +77,38 @@ main{height:100%;display:grid;place-items:center;background:linear-gradient(#8fc
 {
 const MIC='<svg viewBox="0 0 24 24" fill="#fff"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M12 18v4M8.5 22h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const NEXT='<svg viewBox="0 0 24 24"><path d="m8 4 9 8-9 8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const B='(^|[^а-яa-z])', E='([^а-яa-z]|$)';
-const RE={
- 'АТ':new RegExp(B+'(ат|аат|ад|әт|at|ad|aat)'+E+'|лошад|жылкы'),
- 'ИТ':new RegExp(B+'(ит|итт|ыт|it|eat|et)'+E+'|собак|кушик|щенок'),
- 'ҚОЙ':new RegExp(B+'(кой|кои|хой|гой|кой-кой|koy|koi|qoy|qoi)'+E+'|овц|баран|козы'),
- 'АЛМА':/алма|альма|алмо|олма|alma|apple|яблок/,
- 'МЫСЫҚ':/мысык|мисык|мысик|мышык|мусык|mysyk|mysyq|misik|mysik|кошк|котик/,
- 'ҚОЯН':/коян|каян|куян|коен|qoyan|koyan|kojan|заяц|зайч/,
- 'БАЛЫҚ':/балык|балик|балак|балух|baliq|balyk|balik|balyq|рыб/,
- 'ДОП':new RegExp(B+'(доп|доб|дып|дуп|dop|dob)'+E+'|мяч'),
- 'АЮ':new RegExp(B+'(аю|аюу|ая|аи|ayu|aju|aiu)'+E+'|медвед'),
- 'СИЫР':/сиыр|сыйыр|сийыр|сийр|сиир|сыир|сиер|siyr|siyir|сыр|корова/
+// ---- what we accept for every word: exact / approx (child's version) / sound / Russian (prefixes)
+const W={
+ 'АТ':{ex:['ат'],ap:['а','ад','ак','ата','ат-ат'],sd:['иго','игого','игага','иха','ихаха','иха-ха','тык','цок','ихи'],ru:['лошад','конь','коник','лошадк'],syl:'ат',say:'Иә, ат «иго-го» дейді!'},
+ 'ИТ':{ex:['ит','кушик'],ap:['и','ыт','ик','ид','иты','эт'],sd:['ав','гав','ау','арс','вав','тяф'],ru:['собак','собач','щен','пес'],syl:'ит',say:'Иә, ит «ав-ав» дейді!'},
+ 'ҚОЙ':{ex:['кой'],ap:['ко','той','ой','хой','кои','гой','кый'],sd:['ма','ме','мэ','бе','ба','бэ','мее'],ru:['овц','овеч','баран','барашк'],syl:'қой',say:'Иә, қой «мә-ә» дейді!'},
+ 'АЛМА':{ex:['алма'],ap:['ама','ала','ая','алмо','олма','альма','амма','абма','айма'],sd:['ам','ням','ам-ам'],ru:['яблок','яблоч'],syl:'ал-ма',say:'Иә, алманы ам-ам жейміз!'},
+ 'МЫСЫҚ':{ex:['мысык'],ap:['мыса','мысы','мыс','мыщ','мысик','мисык','пысык','тысык','сысык','мышык','мусык','мысык','мисик','мышик'],sd:['мияу','мяу','мяв','кис','мау','миу'],ru:['кош','кот','котик','котен'],syl:'мы-сық',say:'Иә, мысық «мияу» дейді!'},
+ 'ҚОЯН':{ex:['коян'],ap:['оян','коя','кая','тоян','аян','ян','куян','коен','каян','кон','оя'],sd:[],ru:['заяц','зайч','зайк','кролик'],syl:'қо-ян',say:''},
+ 'БАЛЫҚ':{ex:['балык'],ap:['балы','бало','баык','палык','баля','балик','балак','бая','алык'],sd:['булк','бульк','буль','бул'],ru:['рыб'],syl:'ба-лық',say:'Иә, балық суда «бүлк-бүлк»!'},
+ 'ДОП':{ex:['доп'],ap:['до','доб','топ','поп','от','дап','дуп','доо'],sd:['туп','тап'],ru:['мяч','мячик'],syl:'доп',say:'Иә, доп «топ-топ» секіреді!'},
+ 'АЮ':{ex:['аю'],ap:['ая','ау','аюу','ю','аи','ай'],sd:['р','ар','ры','рык'],ru:['медвед','мишк'],syl:'а-ю',say:'Иә, аю «ррр» дейді!'},
+ 'СИЫР':{ex:['сиыр'],ap:['сыр','сия','сиа','сыя','сайр','сыйр','иыр','сыйыр','сийр','сиир','сиер','сиыр','сыр'],sd:['му','мо','мыу','мык'],ru:['коров'],syl:'си-ыр',say:'Иә, сиыр «му-у» дейді!'}
 };
+const LAT={ya:'я',yu:'ю',sh:'ш',ch:'ч',zh:'ж',a:'а',b:'б',c:'к',d:'д',e:'е',f:'ф',g:'г',h:'х',i:'и',j:'й',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'к',r:'р',s:'с',t:'т',u:'у',v:'в',w:'у',x:'кс',y:'ы',z:'з'};
+const collapse=w=>w.replace(/(.)\1+/g,'$1');
+function tokens(t){
+  let s=t.toLowerCase().replace(/[әғқңөұүһіё]/g,c=>({'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у','һ':'х','і':'и','ё':'е'}[c]));
+  s=s.replace(/ya|yu|sh|ch|zh|[a-z]/g,m=>LAT[m]||m);
+  const raw=s.split(/[^а-яьъ-]+/).filter(Boolean);
+  const out=[];raw.forEach(w=>{out.push(collapse(w));w.split('-').forEach(x=>x&&out.push(collapse(x)))});
+  return out;
+}
+function classify(text,word){
+  const L=W[word],tk=tokens(text);if(!tk.length)return null;
+  const has=list=>tk.some(t=>list.some(x=>collapse(x.replace(/-/g,''))===t.replace(/-/g,'')));
+  if(has(L.ex))return 'ex';
+  if(tk.some(t=>L.ru.some(r=>t.startsWith(r))))return 'ru';
+  if(has(L.ap))return 'ap';
+  if(has(L.sd))return 'sd';
+  if(L.ex.some(e=>tk.some(t=>t.length>=4&&t.includes(e))))return 'ex';
+  return null;
+}
 const OUTDOOR={'05':false};
 const M=window.ZH_META||[];
 const $=i=>document.getElementById(i);
@@ -125,7 +147,7 @@ function burst(r){
 
 function drawDots(){dots.innerHTML=M.map((l,i)=>`<b class="${solved.has(i)?'ok':''} ${i===cur?'cur':''}" data-i="${i}"></b>`).join('')}
 function show(i){
-  stop();clearInterval(urgeT);cur=(i+M.length)%M.length;done=false;const l=M[cur];
+  stop();clearInterval(urgeT);cur=(i+M.length)%M.length;done=false;tries=0;const l=M[cur];
   st.className='stage';heard.textContent='';word.textContent=l.w;stars.innerHTML='';
   back.src=`img/${l.id}_back.jpg`;
   hid.className='lay sprite';hid.style.cssText=pct(l.hidden);hid.src=`img/${l.id}_hidden.webp`;
@@ -134,18 +156,23 @@ function show(i){
   mic.className='';mic.innerHTML=MIC;$('prev').disabled=cur===0;drawDots();
   urgeT=setInterval(()=>{if(done||listening)return;st.classList.remove('urge');void st.offsetWidth;st.classList.add('urge');sndUrge()},6000);
 }
-function win(){
-  if(done)return;done=true;stop();clearInterval(urgeT);const l=M[cur];
+function win(kind='ex',said=''){
+  if(done)return;done=true;tries=0;stop();clearInterval(urgeT);const l=M[cur];
   st.classList.remove('urge');st.classList.add('win');
   hid.classList.add('gone');
   setTimeout(()=>{out.classList.add('show');burst(l.out);sndWin()},250);
   setTimeout(()=>{out.classList.remove('show');out.classList.add('happy')},1150);
   solved.add(cur);try{localStorage.setItem('zh-ok',JSON.stringify([...solved]))}catch(e){}
-  drawDots();setTimeout(()=>speak('Жарайсың! '+l.w.charAt(0)+l.w.slice(1).toLowerCase()+'!'),900);
+  drawDots();
+  const wl=l.w.charAt(0)+l.w.slice(1).toLowerCase(),L=W[l.w];
+  const phrase={ex:`Жарайсың! ${wl}!`,ap:`Өте жақсы! Дұрысы — ${L.syl}. ${wl}!`,sd:`${L.say||'Өте жақсы!'} Бұл — ${l.w.toLowerCase()}! ${wl}!`,ru:`Жарайсың! Қазақша — ${l.w.toLowerCase()}! ${wl}!`,help:`Бірге айтайық: ${L.syl}! ${wl}! Жарайсың!`}[kind]||`Жарайсың! ${wl}!`;
+  setTimeout(()=>speak(phrase),900);
   mic.className='go';mic.innerHTML=NEXT;
 }
-function retry(){stop();st.classList.remove('urge');void st.offsetWidth;st.classList.add('urge');sndTry();speak('Тағы байқап көр!')}
-function check(t){if(!t||done)return;heard.textContent='«'+t+'»';const re=RE[M[cur].w];if(re&&re.test(norm(t)))win()}
+function retry(){if(heardThis){tries++;if(tries>=3&&helpOn()){win('help',lastHeard);return}}stop();st.classList.remove('urge');void st.offsetWidth;st.classList.add('urge');sndTry();speak('Тағы байқап көр!')}
+let tries=0,heardThis=false,lastHeard='';
+function check(t){if(!t||done)return;heard.textContent='«'+t+'»';heardThis=true;lastHeard=t;const k=classify(t,M[cur].w);if(k)win(k,t)}
+function helpOn(){try{return localStorage.getItem('zh-help')!=='0'}catch(e){return true}}
 function setOn(on){listening=on;mic.classList.toggle('on',on)}
 function stop(){clearTimeout(timer);if(listening){try{window.AndroidSpeech&&AndroidSpeech.stop()}catch(e){}try{dict&&dict.stop()}catch(e){}try{rec&&rec.stop()}catch(e){}}setOn(false)}
 window.onSpeech=t=>check(t);
@@ -153,7 +180,7 @@ window.onSpeechEnd=r=>{clearTimeout(timer);setOn(false);heard.textContent=r==='d
 function webSR(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;const r=new SR();r.lang='kk-KZ';r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
   r.onresult=e=>{for(const res of e.results)for(const a of res)check(a.transcript)};r.onerror=()=>{};r.onend=()=>{if(listening&&!done){try{r.start()}catch(e){}}};return r}
 function listen(){
-  audio();setOn(true);heard.textContent='';timer=setTimeout(()=>{if(!done)retry()},LIMIT);
+  audio();setOn(true);heard.textContent='';heardThis=false;timer=setTimeout(()=>{if(!done)retry()},LIMIT);
   if(window.AndroidSpeech){AndroidSpeech.start('kk-KZ');return}
   if(dict){dict.start().catch(()=>{setOn(false);clearTimeout(timer);heard.textContent='Микрофон рұқсат етілмеді'});return}
   rec=rec||webSR();if(!rec){setOn(false);clearTimeout(timer);heard.textContent='Микрофон бұл жерде жоқ';return}try{rec.start()}catch(e){}
@@ -163,6 +190,8 @@ $('prev').addEventListener('click',()=>show(cur-1));
 $('next').addEventListener('click',()=>show(cur+1));
 dots.addEventListener('click',e=>{const b=e.target.closest('b');if(b)show(+b.dataset.i)});
 $('test').addEventListener('click',()=>{audio();check(M[cur].w)});
+const hb=$('help');const drawHelp=()=>hb.textContent='3-ші рет көмек: '+(helpOn()?'қосулы':'өшірулі');drawHelp();
+hb.addEventListener('click',()=>{try{localStorage.setItem('zh-help',helpOn()?'0':'1')}catch(e){}drawHelp()});
 if(M.length)show(0);
 (async()=>{if(!window.claude)return;try{dict=await claude.use('dictation');if(dict){dict.onPartial(({text})=>check(text));dict.onFinal(({text})=>check(text))}}catch(e){}try{tts=await claude.use('tts')}catch(e){}})();
 }
